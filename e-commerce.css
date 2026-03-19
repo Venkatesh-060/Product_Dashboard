@@ -1,0 +1,283 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg,#1f2937, #111827);
+    color: white;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size:32px;
+    padding: 10px 34px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+ .input-box {
+    position: relative;
+    width: 200px;
+}
+.input-box i {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+.input-box input,
+.input-box select {
+    width: 100%;
+    padding: 10px 10px 10px 35px;
+    border-radius: 8px;
+    border: none;
+    background: #374151;
+    color: white;
+    font-size: 14px;
+}
+
+.controls button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #3b82f6;
+    color: white;
+    cursor: pointer;
+}
+
+.controls button:hover {
+    background: #2563eb;
+}
+
+.cartBox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 6px 12px;
+    border-radius:20px;
+    font-size: 14px;
+    margin-left: auto;
+}
+
+#cartcount {
+    background: #22c55e;
+    color: #111;
+    min-width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#productsList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.card img {
+    height: 120px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.card h4 {
+    margin: 10px 0;
+    font-size: 15px;
+}
+
+.card p {
+    margin: 4px 0;
+    opacity: 0.8;
+}
+
+.price {
+    color: #22c55e;
+    font-weight: bold;
+}
+
+.card button {
+    border: none;
+    margin-top: 12px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: #10b981;
+    color: white;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #059669;
+}
+
+.cart-section {
+    margin-top: 40px;
+    display: none;
+}
+
+.cart-item {
+    background: #1f2937;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cart-left img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    background: white;
+    border-radius: 6px;
+    padding: 5px;
+}
+
+.cart-price {
+    color: #22c55e;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.cart-item button {
+    background: #ef4444;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+
+.cart-item button:hover {
+    background: #dc2626;
+}
+
+.qty-btn {
+    background:#374151 ;
+    padding: 4px 8px;
+    margin: 0 4px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+#totalPrice  {
+    margin-top: 10px;
+    text-align: right;
+    font-size: 18px;
+    color: #22c55e;
+}
+
+#loadingText {
+    text-align: center;
+} 
+
+#popUp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #22c55e;
+    color: black;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.3s;
+    
+}
+#popUp.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.empty {
+    text-align: center;
+    opacity: 0.7;
+    padding: 20px;
+}
+
+
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .input-box,
+    .controls button {
+        width: 100%;
+    }
+
+    .cartBox {
+        justify-content: center;
+        margin-left: 0;
+    }
+
+    #productsList {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    #totalPrice {
+        text-align: left;
+    }
+
+}

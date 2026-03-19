@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-Commerce Product Dashboard with Search, Filter & Cart</title>
+    <link rel="stylesheet" href="./e-commerce.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <h1>E-Commerce Product Dashboard</h1>
+
+    <div class="controls">
+      <div class="input-box">
+        <i class="fa fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search Product" />
+      </div>
+
+      <div class="input-box">
+        <i class="fa fa-filter"></i>
+        <select id="categorySelect">
+          <option value="all">All Categories</option>
+          <option value="men's clothing">Men's clothing</option>
+          <option value="women's clothing">Women's clothing</option>
+          <option value="electronics">Electronics</option>
+          <option value="jewelery">Jewelery</option>
+        </select>
+      </div>
+
+      <button id="btnLow"><i class="fa fa-arrow-down"></i> Price</button>
+      <button id="btnHigh"><i class="fa fa-arrow-up"></i> Price</button>
+      <div class="cartBox">
+        <i class="fa fa-shopping-cart"></i>
+        <span>Cart</span>
+        <span id="cartcount">0</span>
+      </div>
+    </div>
+
+    <h2 id="loadingText">Loading....</h2>
+
+    <div id="productsList"></div>
+
+    <div class="cart-section">
+      <h2>Cart Items</h2>
+      <div id="cartList"></div>
+      <h3 id="totalPrice"></h3>
+    </div>
+    <div id="popUp"></div>
+    <script src="./e-commerce.js"></script>
+  </body>
+</html>
